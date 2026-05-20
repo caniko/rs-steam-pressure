@@ -1,0 +1,17 @@
+[package]
+name = "steam-pressure"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0 OR MIT"
+description = "Zero-cost abstraction over Steam presence for Bevy applications."
+repository = "https://codeberg.org/caniko/rs-steam-pressure"
+authors = ["Can H. Tartanoglu <canhtart@gmail.com>"]
+
+[features]
+default = ["steam"]
+steam = ["dep:steamworks"]
+
+[dependencies]
+bevy = { version = "0.18.1", default-features = false }
+steamworks = { version = "0.12", optional = true }
+thiserror = "2"
