@@ -365,11 +365,12 @@ mod tests {
     use super::*;
 
     #[test]
+    #[allow(clippy::assertions_on_constants)]
     fn steam_available_constant_matches_feature() {
         #[cfg(feature = "steam")]
-        assert!(STEAM_AVAILABLE);
+        const _: () = assert!(STEAM_AVAILABLE);
         #[cfg(not(feature = "steam"))]
-        assert!(!STEAM_AVAILABLE);
+        const _: () = assert!(!STEAM_AVAILABLE);
     }
 
     /// Smoke: registering the plugin compiles.
