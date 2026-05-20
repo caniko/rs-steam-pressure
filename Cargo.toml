@@ -7,11 +7,20 @@ description = "Zero-cost abstraction over Steam presence for Bevy applications."
 repository = "https://codeberg.org/caniko/rs-steam-pressure"
 authors = ["Can H. Tartanoglu <canhtart@gmail.com>"]
 
+# Standalone: avoid attaching to whichever outer workspace cargo might find
+# (this submodule is published to its own codeberg repo). The host workspace
+# adds the crate explicitly via path = "vendor/steam-pressure".
+[workspace]
+
 [features]
 default = ["steam"]
-steam = ["dep:steamworks"]
+# Enable the real Steam-backed implementation. Without this feature the crate
+# exposes a ZST stub whose methods compile to no-ops and whose `STEAM_AVAILABLE`
+# constant is `false`, letting consumer `if presence.is_available() { ... }`
+# blocks dead-code-eliminate cleanly.
+steam = ["dep:bevy-steamworks"]
 
 [dependencies]
 bevy = { version = "0.18.1", default-features = false }
-steamworks = { version = "0.12", optional = true }
+bevy-steamworks = { version = "0.16", optional = true }
 thiserror = "2"
