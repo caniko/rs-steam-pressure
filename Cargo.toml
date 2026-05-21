@@ -21,6 +21,6 @@ default = ["steam"]
 steam = ["dep:bevy-steamworks"]
 
 [dependencies]
-bevy = { version = "0.18.1", default-features = false }
+bevy = { version = "0.19.0-dev", default-features = false }
 bevy-steamworks = { version = "0.16", optional = true }
 thiserror = "2"
