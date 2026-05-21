@@ -276,6 +276,7 @@ mod backend {
     /// drops it together with the surrounding `if presence.is_available()`
     /// branch.
     #[doc(hidden)]
+    #[derive(Resource)]
     pub enum SteamClient {}
 
     /// Cross-platform Steam presence accessor — no-steam backend.
