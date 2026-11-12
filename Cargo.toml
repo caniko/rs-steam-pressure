@@ -4,12 +4,11 @@ version = "0.1.0"
 edition = "2024"
 license = "Apache-2.0 OR MIT"
 description = "Zero-cost abstraction over Steam presence for Bevy applications."
-repository = "https://codeberg.org/caniko/rs-steam-pressure"
+repository = "https://github.com/caniko/rs-steam-pressure"
 authors = ["Can H. Tartanoglu <canhtart@gmail.com>"]
 
-# Standalone: avoid attaching to whichever outer workspace cargo might find
-# (this submodule is published to its own codeberg repo). The host workspace
-# adds the crate explicitly via path = "vendor/steam-pressure".
+# Standalone crate: publish from this directory without inheriting any outer
+# workspace.
 [workspace]
 
 [features]
@@ -21,6 +20,6 @@ default = ["steam"]
 steam = ["dep:bevy-steamworks"]
 
 [dependencies]
-bevy = { version = "0.19.0-dev", default-features = false }
-bevy-steamworks = { version = "0.16", optional = true }
+bevy = { version = "0.19", default-features = false }
+bevy-steamworks = { version = "0.17", optional = true }
 thiserror = "2"
