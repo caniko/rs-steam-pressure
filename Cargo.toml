@@ -1,7 +1,8 @@
 [package]
 name = "steam-pressure"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
+rust-version = "1.97.1"
 license = "Apache-2.0 OR MIT"
 description = "Zero-cost abstraction over Steam presence for Bevy applications."
 repository = "https://github.com/caniko/rs-steam-pressure"
@@ -20,6 +21,8 @@ default = ["steam"]
 steam = ["dep:bevy-steamworks"]
 
 [dependencies]
-bevy = { version = "0.19", default-features = false }
-bevy-steamworks = { version = "0.17", optional = true }
+bevy = { version = "0.20", default-features = false }
+# Hook-compliant cherry-pick of HouraiTeahouse/bevy-steamworks PR #95
+# (8882c209c8e6d2ecb318a0ec60446109700c9ceb) on bevy-0.20-pr95.
+bevy-steamworks = { version = "0.18.0", git = "https://github.com/caniko/bevy-steamworks.git", rev = "493cce8779e742bd56e6359a94f10a6196a85dda", optional = true }
 thiserror = "2"
